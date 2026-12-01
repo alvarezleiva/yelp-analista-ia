@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "duckdb": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "mcp-server-motherduck@1.1.0",
+        "--db-path",
+        "data/yelp.duckdb",
+        "--ephemeral-connections",
+        "--max-rows",
+        "200",
+        "--query-timeout",
+        "120"
+      ]
+    }
+  }
+}

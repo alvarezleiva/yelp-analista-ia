@@ -1,0 +1,27 @@
+check,expected,observed,status
+A1 total de reseñas = 650.000 + 50.000,700000,700000,PASS
+A2 cada nota tiene 140.000 reseñas (dataset balanceado),True,True,PASS
+A3 en + de + fr = total,700000,700000,PASS
+A4 n de 01_length = reseñas en inglés de 00,"[139550, 139276, 138949, 138876, 139301]","[139550, 139276, 138949, 138876, 139301]",PASS
+A5 n_en de 05 = n de 01,"[139550, 139276, 138949, 138876, 139301]","[139550, 139276, 138949, 138876, 139301]",PASS
+A6 train + test de 08 = n de 01,"[139550, 139276, 138949, 138876, 139301]","[139550, 139276, 138949, 138876, 139301]",PASS
+A7 usables de 05 = all_usable de 06,20365,20365,PASS
+A8 contrafactual + no contrafactual = all_usable de 06,20365,20365,PASS
+A9 total de la matriz 07 = no_counterfactual de 06,10747,10747,PASS
+A10 matriz 07: exactas (diagonal) = n_exact de 06,8403,8403,PASS
+A11 texto desescapado: longitud máxima = 5.000 (límite de Yelp),5000,5000,PASS
+B1 desescapado: texto DuckDB = json.loads de Python (n=5000),5000,5000,PASS
+"B2 n_words: filas iguales DuckDB vs Python (n=5000, tolerancia 0,5 %)",>= 4975,5000,PASS
+"B2 n_negations: filas iguales DuckDB vs Python (n=5000, tolerancia 0,5 %)",>= 4975,5000,PASS
+"B2 n_contrast: filas iguales DuckDB vs Python (n=5000, tolerancia 0,5 %)",>= 4975,5000,PASS
+"B2 n_exclamations: filas iguales DuckDB vs Python (n=5000, tolerancia 0,5 %)",>= 4975,5000,PASS
+"B2 n_caps_words: filas iguales DuckDB vs Python (n=5000, tolerancia 0,5 %)",>= 4975,5000,PASS
+"B3 mención de estrellas: misma decisión DuckDB vs Python (reseñas en inglés, n=4969)",4969,4969,PASS
+C1 'worst' en reseñas de 1★: review_terms vs regex sobre el texto (tolerancia 1 %),17383,17383,PASS
+C1 'worst' en reseñas de 5★: review_terms vs regex sobre el texto (tolerancia 1 %),337,336,PASS
+C1 'rude' en reseñas de 1★: review_terms vs regex sobre el texto (tolerancia 1 %),13981,13979,PASS
+C1 'rude' en reseñas de 5★: review_terms vs regex sobre el texto (tolerancia 1 %),392,392,PASS
+C1 'delicious' en reseñas de 1★: review_terms vs regex sobre el texto (tolerancia 1 %),1756,1755,PASS
+C1 'delicious' en reseñas de 5★: review_terms vs regex sobre el texto (tolerancia 1 %),19425,19423,PASS
+C1 'amazing' en reseñas de 1★: review_terms vs regex sobre el texto (tolerancia 1 %),2614,2611,PASS
+C1 'amazing' en reseñas de 5★: review_terms vs regex sobre el texto (tolerancia 1 %),23622,23622,PASS

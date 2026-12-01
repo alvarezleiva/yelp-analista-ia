@@ -1,0 +1,4 @@
+subset,n_reviews,n_exact,pct_exact,n_within_1,pct_within_1,n_mentioned_higher,n_mentioned_lower
+all_usable,20365,13996,68.73,18472,90.7,4769,1600
+counterfactual,9618,5593,58.15,8614,89.56,3121,904
+no_counterfactual,10747,8403,78.19,9858,91.73,1648,696

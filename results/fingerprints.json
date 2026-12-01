@@ -1,0 +1,16 @@
+{
+  "00_profile_counts": "ae6321e48fecec02",
+  "00_profile_quality": "b79f2f8293ac7c8f",
+  "01_length_by_stars": "4016a60ff244f734",
+  "02_tone_markers_by_stars": "b9d5f748522d145b",
+  "03_distinctive_words": "748d96436db21668",
+  "04_distinctive_words_by_star": "e58231b4821c59ef",
+  "05_star_mentions_by_stars": "1021d943483f4f33",
+  "06_star_mentions_agreement": "bf1c6308290fb3a4",
+  "07_star_mentions_confusion": "254a299b35d0c6f3",
+  "08_split_stability_metrics": "eb154a3e469ee450",
+  "09_split_stability_words": "f074358da33afbae",
+  "10_manual_check_summary": "45ea4381e40913fa",
+  "11_error_raw_tokens": "fdc300fd10401ba4",
+  "12_error_naive_unescape": "49b46453c0d11aef"
+}

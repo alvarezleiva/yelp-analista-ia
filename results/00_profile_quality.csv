@@ -1,0 +1,2 @@
+n_reviews,n_null_text,n_empty_text,n_distinct_raw_text,n_distinct_normalized_text,n_raw_with_literal_backslash_n,n_raw_with_escaped_quote,n_raw_with_unicode_escape,n_clean_with_real_newline,max_chars_raw,max_chars_clean,n_three_words_or_less,min_label,max_label
+700000,0,0,700000,699860,350784,125990,16473,350784,5637,5000,1844,0,4

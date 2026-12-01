@@ -1,0 +1,19 @@
+[project]
+name = "yelp-analista-ia"
+version = "1.0.0"
+description = "Análisis reproducible de 700.000 reseñas de Yelp con DuckDB y Claude Code."
+readme = "README.md"
+# Misma versión de Python para todos; uv la descarga si falta.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Debe coincidir con la versión que usa mcp-server-motherduck 1.1.0:
+    # una base escrita con un DuckDB más nuevo no la puede abrir el servidor MCP.
+    "duckdb==1.5.6",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "huggingface-hub>=0.34",
+]
+
+[tool.uv]
+# Proyecto de scripts: no hay paquete que construir.
+package = false

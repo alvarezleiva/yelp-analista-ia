@@ -1,0 +1,15 @@
+check_name,category,n,n_total,pct
+language_sample: guess=de,correct,9,9,100.0
+language_sample: guess=en (pocas palabras inglesas),correct,27,30,90.0
+language_sample: guess=en (pocas palabras inglesas),wrong: real=es,2,30,6.7
+language_sample: guess=en (pocas palabras inglesas),wrong: real=pt,1,30,3.3
+language_sample: guess=fr,correct,21,21,100.0
+star_mentions_mismatch: cause,hypothetical,16,40,40.0
+star_mentions_mismatch: cause,partial_aspect,13,40,32.5
+star_mentions_mismatch: cause,other_entity,4,40,10.0
+star_mentions_mismatch: cause,previous_rating,3,40,7.5
+star_mentions_mismatch: cause,indecision,2,40,5.0
+star_mentions_mismatch: cause,own_rating_mismatch,2,40,5.0
+star_mentions_sample: is_own_rating,yes,46,60,76.7
+star_mentions_sample: is_own_rating,no,13,60,21.7
+star_mentions_sample: is_own_rating,unclear,1,60,1.7
