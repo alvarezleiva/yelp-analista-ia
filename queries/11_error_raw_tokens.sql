@@ -1,7 +1,7 @@
 -- Error detectado (report.md, error 1): tokenizar text_raw en vez de text.
 -- Compara las 15 palabras en más reseñas con cada versión del texto, sobre una muestra
 -- determinista (row_id múltiplo de 20 = 35.000 reseñas). Con text_raw aparecen "n" (del \n literal)
--- y trozos de é entre las palabras más frecuentes.
+-- y trozos de \u00e9 entre las palabras más frecuentes.
 WITH sample AS (
     SELECT row_id, text_raw, text
     FROM reviews

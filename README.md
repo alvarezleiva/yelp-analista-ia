@@ -43,7 +43,8 @@ uv sync
    Tiene que terminar en **26/26 comprobaciones correctas** y escribe `results/verification.csv`.
 
 `scripts/04_export_manual_checks.py` exportó las muestras de `results/manual_checks/`,
-que después se anotaron **a mano**. Las anotaciones están en el repositorio. Si vuelves a ejecutarlo, no las
+que después se anotaron **a mano**. Las `*_v1` sirvieron para corregir la regex y `star_mentions_validation_v2.csv`
+para medir su precisión final con reseñas que no se habían visto. Las anotaciones están en el repositorio. Si vuelves a ejecutarlo, no las
 sobrescribe salvo con `--force`.
 
 ### Trabajar con una muestra pequeña

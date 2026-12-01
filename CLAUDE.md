@@ -17,7 +17,8 @@
 
 2. **Usa `text`, nunca `text_raw`.**
    Motivo: `text_raw` está escapado como JSON: 350.784 reseñas (50 %) tienen `\n` literal, 125.990 `\"` y
-   16.473 `é`. Al tokenizar `text_raw`, "n" salió como la 9.ª palabra más frecuente y "café" se partía en "caf".
+   16.473 `\u00e9`. Al tokenizar `text_raw`, "n" aparece en 15.512 de 35.000 reseñas (puesto 21) frente a 531 con `text`,
+   y "café" se parte en "caf" (`results/11_error_raw_tokens.csv`).
 
 3. **No interpretes la distribución de notas ni calcules P(nota | rasgo).**
    Motivo: el dataset está balanceado a propósito (140.000 reseñas por nota). Solo valen comparaciones
@@ -36,9 +37,11 @@
 7. **Longitudes con mediana y cuartiles, no solo media; marcadores también por cada 100 palabras.**
    Motivo: hay reseñas de 1 palabra y de 1.000; las de 1★ son más largas y por eso tienen "más de todo".
 
-8. **Ninguna regex sobre el texto se da por buena sin revisar a mano una muestra.**
-   Motivo: "N stars" encuentra "a 5 star hotel" y "Yelp rated it 4 stars". La extracción de notas
-   acierta en 46 de 60 casos revisados (`results/manual_checks/`). Cita esa precisión junto al resultado.
+8. **Ninguna regex sobre el texto se da por buena sin revisar a mano una muestra; y la precisión se mide
+   con una muestra NUEVA, no con la que se usó para corregirla.**
+   Motivo: "N stars" encuentra "a 5 star hotel" y "Yelp rated it 4 stars". La v1 de la marca contrafactual se
+   corrigió con la muestra `*_v1.csv`, y la v2 se validó con `star_mentions_validation_v2.csv`: 48 de 60.
+   Cita esa precisión, con su intervalo, junto al resultado.
 
 9. **Un resultado vacío o con 0 filas es un error hasta que se demuestre lo contrario.**
    Motivo: un grupo opcional de una regex que no casa devuelve NULL, no ''. `NOT has_half` con NULL

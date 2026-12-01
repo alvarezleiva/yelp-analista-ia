@@ -27,13 +27,13 @@ Si un cálculo tuyo contradice esta tabla, revisa el cálculo antes de seguir.
   `n_chars`, `n_words`, `n_exclamations`, `n_questions`, `n_caps_words`, `n_negations`, `n_contrast`,
   `n_en_markers`, `n_de_markers`, `n_fr_markers`, `lang_guess`.
 - `review_terms`: (`row_id`, `split`, `stars`, `term`) DISTINCT, solo reseñas en inglés. 60.095.929 filas.
-- `star_mentions`: reseñas en inglés con "verbo + N stars" en el texto. `mentioned_values` (lista; 0 = "zero/no stars"),
+- `star_mentions`: reseñas en inglés con "verbo + N stars" en el texto. `mentioned_values` (lista; 0 = "zero/no stars"), `has_counterfactual_v1` (primera versión de la marca),
   `has_half` (3.5 stars), `has_counterfactual` (would/wish/if/not... delante), `first_context`.
 
 ## Trampas conocidas
 1. **`label` va de 0 a 4.** Usa `stars`. La ficha del dataset dice "1-5 estrellas" pero el Parquet guarda 0-4.
-2. **`text_raw` está escapado como cadena JSON.** `\n` literal (350.784 reseñas), `\"` (125.990), `é` (16.473), `\r`, `\\`.
-   - `replace()` en cadena NO basta: deja 16.979 reseñas con barras y no traduce `é`.
+2. **`text_raw` está escapado como cadena JSON.** `\n` literal (350.784 reseñas), `\"` (125.990), `\u00e9` (16.473), `\r`, `\\`.
+   - `replace()` en cadena NO basta: deja 16.979 reseñas con barras y no traduce `\u00e9`.
    - Lo correcto (ya hecho en `text`): `json_extract_string(('"' || text_raw || '"')::JSON, '$')`.
 3. **Balanceo artificial.** Los autores tomaron 130.000 + 10.000 reseñas al azar POR NOTA. La proporción de notas
    no dice nada sobre Yelp. P(rasgo | nota) sí; P(nota | rasgo) no.

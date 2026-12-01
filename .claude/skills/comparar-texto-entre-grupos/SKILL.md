@@ -34,10 +34,16 @@ description: Método para comparar rasgos de texto libre (longitud, palabras, ne
    - `cause` cuando no coincide: `hypothetical` (would/was going to/prevented me from), `partial_aspect`
      (solo la comida, solo el servicio), `other_entity` (otro local, la media de Yelp), `previous_rating`,
      `indecision` (1 o 5), `own_rating_mismatch` (dice su nota y la etiqueta es otra).
-4. Da la precisión medida a mano JUNTO al resultado (n de la revisión incluido).
-5. Detalles de DuckDB:
+4. **Desarrollo y validación separados.** Si la revisión te lleva a corregir la regex, conserva la versión
+   anterior (como `has_counterfactual_v1`), congela la nueva y mide su precisión con una muestra NUEVA:
+   otra semilla y sin repetir filas (`star_mentions_validation_v2.csv`). Medirla con la muestra con la que
+   la corregiste da una precisión inflada.
+5. Da la precisión medida a mano JUNTO al resultado, con n e intervalo de Wilson al 95 %
+   (macros `wilson_low` y `wilson_high` en `queries/10_*.sql`). Con n = 60 el intervalo mide unos ±10 puntos:
+   no presentes como mejora lo que cabe dentro de él.
+6. Detalles de DuckDB:
    - Un grupo opcional que no casa devuelve NULL, no '': `coalesce(grupo, '')`.
-   - La regex debe ser una constante (literal o macro). Si sale de una tabla, se recompila en cada fila: 450 s frente a < 1 s.
+   - La regex debe ser una constante (literal o macro). Si sale de una tabla, se recompila en cada fila y pasa de segundos a minutos.
    - Dentro de una cadena SQL, el apóstrofo se escribe `''`.
 
 ## 5. Comprobar antes de dar por bueno
