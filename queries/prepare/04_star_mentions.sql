@@ -10,7 +10,7 @@
 --     "the only reason I won't give 5 stars" NO es la nota que puso.
 --   * Los grupos opcionales que no casan devuelven NULL, no '': de ahí los coalesce.
 -- La regex va en una macro y no en una tabla: así DuckDB la compila una sola vez
--- (desde una tabla la recompilaba en cada fila y tardaba 450 s en vez de segundos).
+-- (desde una tabla la recompilaba en cada fila y tardaba minutos en vez de segundos).
 CREATE OR REPLACE TEMP MACRO star_regex() AS (
         '(.{0,60})\b(?:give|gives|gave|giving|rate|rated|rating|deserves?|award|awarding|earns?|earned|get|gets)\b'
         || '(?:\s+(?:it|this|them|this place|the place|him|her|only|just|a|an|solid|full|my|[\p{L}]+''s))*\s+'
@@ -41,8 +41,21 @@ SELECT
         CASE n WHEN 'zero' THEN 0 WHEN 'no' THEN 0 WHEN 'one' THEN 1 WHEN 'two' THEN 2
                WHEN 'three' THEN 3 WHEN 'four' THEN 4 WHEN 'five' THEN 5 ELSE n::INTEGER END))) AS mentioned_values,
     list_bool_or(list_transform(halves, lambda h: coalesce(h, '') <> '')) AS has_half,
+    -- Versión 1 (la del primer análisis). Se conserva para medir cuánto cambia la versión 2.
     list_bool_or(list_transform(prefixes, lambda p: regexp_matches(coalesce(p, ''),
-        '\b(would|wish|if|not|never|used to|reason|almost|want|wanted|could|should|can''t|cannot|won''t|wouldn''t|couldn''t|didn''t|don''t)\b'))) AS has_counterfactual,
+        '\b(would|wish|if|not|never|used to|reason|almost|want|wanted|could|should|can''t|cannot|won''t|wouldn''t|couldn''t|didn''t|don''t)\b'))) AS has_counterfactual_v1,
+    -- Versión 2: añade lo que la revisión manual de la versión 1 encontró sin marcar
+    -- (results/manual_checks/star_mentions_*_v1.csv):
+    --   * negaciones sin apóstrofo ("i didnt give 4 stars") y doesn't/isn't/wasn't;
+    --   * notas anteriores o descartadas: originally, previously, considered, debating;
+    --   * frases que terminan justo antes del verbo: "was going to [give]", "had started to [rate]",
+    --     "prevented me from [giving]", "holding me back from [giving]".
+    list_bool_or(list_transform(prefixes, lambda p: regexp_matches(coalesce(p, ''),
+        '\b(would|wish|if|not|never|used to|reason|almost|want|wanted|could|should|can''t|cannot|won''t|wouldn''t|couldn''t|didn''t|don''t'
+        || '|doesn''t|isn''t|wasn''t|aren''t|didnt|dont|doesnt|wouldnt|couldnt|cant|wont|isnt|wasnt'
+        || '|originally|previously|considered|debating)\b'
+        -- "was going to" sí; "i am going to give it 2 stars" es su nota (futuro), no se marca.
+        || '|\b(was going to|were going to|started to|about to|from)\s*$'))) AS has_counterfactual,
     -- Contexto de la primera mención, para revisarla a mano.
     full_matches[1] AS first_context
 FROM matched

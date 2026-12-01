@@ -1,15 +1,23 @@
-check_name,category,n,n_total,pct
-language_sample: guess=de,correct,9,9,100.0
-language_sample: guess=en (pocas palabras inglesas),correct,27,30,90.0
-language_sample: guess=en (pocas palabras inglesas),wrong: real=es,2,30,6.7
-language_sample: guess=en (pocas palabras inglesas),wrong: real=pt,1,30,3.3
-language_sample: guess=fr,correct,21,21,100.0
-star_mentions_mismatch: cause,hypothetical,16,40,40.0
-star_mentions_mismatch: cause,partial_aspect,13,40,32.5
-star_mentions_mismatch: cause,other_entity,4,40,10.0
-star_mentions_mismatch: cause,previous_rating,3,40,7.5
-star_mentions_mismatch: cause,indecision,2,40,5.0
-star_mentions_mismatch: cause,own_rating_mismatch,2,40,5.0
-star_mentions_sample: is_own_rating,yes,46,60,76.7
-star_mentions_sample: is_own_rating,no,13,60,21.7
-star_mentions_sample: is_own_rating,unclear,1,60,1.7
+check_name,category,n,n_total,pct,ci95_low,ci95_high
+language_sample: guess=de,correct,9,9,100.0,70.1,100.0
+language_sample: guess=en (pocas palabras inglesas),correct,27,30,90.0,74.4,96.5
+language_sample: guess=en (pocas palabras inglesas),wrong: real=es,2,30,6.7,1.8,21.3
+language_sample: guess=en (pocas palabras inglesas),wrong: real=pt,1,30,3.3,0.6,16.7
+language_sample: guess=fr,correct,21,21,100.0,84.5,100.0
+star_mentions_mismatch_v1: cause,hypothetical,16,40,40.0,26.3,55.4
+star_mentions_mismatch_v1: cause,partial_aspect,13,40,32.5,20.1,48.0
+star_mentions_mismatch_v1: cause,other_entity,4,40,10.0,4.0,23.1
+star_mentions_mismatch_v1: cause,previous_rating,3,40,7.5,2.6,19.9
+star_mentions_mismatch_v1: cause,indecision,2,40,5.0,1.4,16.5
+star_mentions_mismatch_v1: cause,own_rating_mismatch,2,40,5.0,1.4,16.5
+star_mentions_sample_v1: is_own_rating,yes,46,60,76.7,64.6,85.6
+star_mentions_sample_v1: is_own_rating,no,13,60,21.7,13.1,33.6
+star_mentions_sample_v1: is_own_rating,unclear,1,60,1.7,0.3,8.9
+star_mentions_validation_v2: cause when not own,partial_aspect,5,12,41.7,19.3,68.0
+star_mentions_validation_v2: cause when not own,hypothetical,4,12,33.3,13.8,60.9
+star_mentions_validation_v2: cause when not own,other_entity,2,12,16.7,4.7,44.8
+star_mentions_validation_v2: cause when not own,previous_rating,1,12,8.3,1.5,35.4
+star_mentions_validation_v2: is_own_rating,yes,48,60,80.0,68.2,88.2
+star_mentions_validation_v2: is_own_rating,no,12,60,20.0,11.8,31.8
+star_mentions_validation_v2: own rating vs label,own_rating,46,48,95.8,86.0,98.8
+star_mentions_validation_v2: own rating vs label,own_rating_mismatch,2,48,4.2,1.2,14.0

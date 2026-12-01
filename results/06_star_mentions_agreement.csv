@@ -1,4 +1,4 @@
-subset,n_reviews,n_exact,pct_exact,n_within_1,pct_within_1,n_mentioned_higher,n_mentioned_lower
-all_usable,20365,13996,68.73,18472,90.7,4769,1600
-counterfactual,9618,5593,58.15,8614,89.56,3121,904
-no_counterfactual,10747,8403,78.19,9858,91.73,1648,696
+subset,n_reviews,n_exact,pct_exact,ci95_low,ci95_high,n_within_1,pct_within_1,n_mentioned_higher,n_mentioned_lower
+all_usable,20365,13996,68.73,68.09,69.36,18472,90.7,4769,1600
+counterfactual,10181,5822,57.18,56.22,58.14,9122,89.6,3340,1019
+no_counterfactual,10184,8174,80.26,79.48,81.02,9350,91.81,1429,581
